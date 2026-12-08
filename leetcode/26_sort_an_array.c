@@ -1,43 +1,42 @@
 /* 912. Sort an Array: https://leetcode.com/problems/sort-an-array/ */
 #include <stdlib.h>
-#include <string.h>
 
 /*
- * Összefésülő rendezés (merge sort): mindig O(n log n), beépített rendezés nélkül.
- * (A gyorsrendezés a LeetCode sok egyforma elemet tartalmazó tesztjein O(n^2)-re lassulhat.)
+ * Leszámláló rendezés (counting sort), beépített rendezés nélkül: megszámoljuk, melyik érték hányszor
+ * fordul elő, majd az értékeket növekvő sorrendben, a darabszámuknak megfelelően kiírjuk.
+ * Nincs összehasonlítás, ezért O(n + k), ahol k = max - min + 1. A feltételek szerint
+ * -5 * 10^4 <= nums[i] <= 5 * 10^4, így k <= 10^5 + 1, és max - min sem csordul túl.
+ * (Tetszőleges int értékekre az összefésülő rendezés kellene: mindig O(n log n).)
  */
-static void mergeSort(int *array, int *temp, int low, int high) {
-    if (low >= high) {
-        return;
-    }
-    int middle = low + (high - low) / 2;
-    mergeSort(array, temp, low, middle);
-    mergeSort(array, temp, middle + 1, high);
-
-    int i = low;
-    int j = middle + 1;
-    int k = low;
-    while (i <= middle && j <= high) {
-        temp[k++] = (array[i] <= array[j]) ? array[i++] : array[j++];   /* <=: stabil */
-    }
-    while (i <= middle) {
-        temp[k++] = array[i++];
-    }
-    while (j <= high) {
-        temp[k++] = array[j++];
-    }
-    memcpy(array + low, temp + low, sizeof(int) * (size_t)(high - low + 1));
-}
 
 /**
  * Note: The returned array must be malloced, assume caller calls free().
  */
 int* sortArray(int* nums, int numsSize, int* returnSize) {
+    int min = nums[0];                            /* numsSize >= 1 */
+    int max = nums[0];
+    for (int i = 1; i < numsSize; ++i) {
+        if (nums[i] < min) {
+            min = nums[i];
+        }
+        if (nums[i] > max) {
+            max = nums[i];
+        }
+    }
+    int range = max - min + 1;
+    int *count = (int *)calloc((size_t)range, sizeof(int));
+    for (int i = 0; i < numsSize; ++i) {
+        count[nums[i] - min]++;
+    }
+
     int *result = (int *)malloc(sizeof(int) * (size_t)numsSize);
-    int *temp = (int *)malloc(sizeof(int) * (size_t)numsSize);
-    memcpy(result, nums, sizeof(int) * (size_t)numsSize);
-    mergeSort(result, temp, 0, numsSize - 1);
-    free(temp);
+    int k = 0;
+    for (int v = 0; v < range; ++v) {
+        for (int c = count[v]; c > 0; --c) {
+            result[k++] = min + v;
+        }
+    }
+    free(count);
     *returnSize = numsSize;
     return result;
 }

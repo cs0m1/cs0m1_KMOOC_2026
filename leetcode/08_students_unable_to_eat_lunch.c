@@ -1,34 +1,22 @@
 /* 1700. Number of Students Unable to Eat Lunch: https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/ */
-#include <stdlib.h>
 
 /*
- * Szimuláció körkörös sorral (a diákok sora) és veremmel (a szendvicsek, a teteje: sandwiches[top]).
- * Ha egymás után a sor összes diákja továbbadta a szendvicset, senki nem fogja elvenni: vége.
- * (Gyorsabb változat: megszámolni, hány diák kér 0-t és 1-et; ugyanazt adja.)
+ * A diákok sora körbeforog (aki nem kéri a szendvicset, a sor végére áll), ezért a sorrendjük nem számít:
+ * a verem tetején lévő szendvicset akkor viszi el valaki, ha van még ilyet kérő diák a sorban.
+ * Elég tehát megszámolni, hány diák kér 0-s és hány 1-es szendvicset, és sorban fogyasztani a szendvicseket.
+ * Ha a soron következőt senki nem kéri, a sor elakad: ahány szendvics maradt, annyi diák nem eszik.
+ * O(n) idő, O(1) memória (a körkörös sorral való szimuláció O(n^2) lenne, és tömböt foglalna).
  */
 int countStudents(int* students, int studentsSize, int* sandwiches, int sandwichesSize) {
-    (void)sandwichesSize;                         /* ugyanannyi, mint a diákok száma */
-    int n = studentsSize;
-    int *queue = (int *)malloc(sizeof(int) * (size_t)n);
-    for (int i = 0; i < n; ++i) {
-        queue[i] = students[i];
+    int wants[2] = {0, 0};                        /* wants[t]: hány diák kér t típusú szendvicset */
+    for (int i = 0; i < studentsSize; ++i) {
+        wants[students[i]]++;
     }
-    int front = 0;
-    int size = n;
-    int top = 0;
-    int refusedInARow = 0;
-    while (size > 0 && refusedInARow < size) {
-        int student = queue[front];
-        front = (front + 1) % n;                  /* dequeue */
-        if (student == sandwiches[top]) {
-            size--;
-            top++;
-            refusedInARow = 0;
-        } else {
-            queue[(front + size - 1) % n] = student;   /* enqueue a sor végére */
-            refusedInARow++;
+    for (int top = 0; top < sandwichesSize; ++top) {
+        if (wants[sandwiches[top]] == 0) {
+            return sandwichesSize - top;          /* senki nem kéri: a maradék diák éhen marad */
         }
+        wants[sandwiches[top]]--;
     }
-    free(queue);
-    return size;
+    return 0;
 }
