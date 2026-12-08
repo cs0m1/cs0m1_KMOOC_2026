@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 /**
- * Definition for a binary tree node (a LeetCode adja, ne másold be):
+ * Definition for a binary tree node.
  * struct TreeNode {
  *     int val;
  *     struct TreeNode *left;
@@ -14,7 +14,6 @@ static int countNodes(struct TreeNode *node) {
     return node ? 1 + countNodes(node->left) + countNodes(node->right) : 0;
 }
 
-/* Inorder: bal részfa, gyökér, jobb részfa. */
 static void fillInorder(struct TreeNode *node, int *result, int *index) {
     if (!node) {
         return;

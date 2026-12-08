@@ -3,7 +3,7 @@
 #include <stddef.h>
 
 /**
- * Definition for a binary tree node (a LeetCode adja, ne másold be):
+ * Definition for a binary tree node.
  * struct TreeNode {
  *     int val;
  *     struct TreeNode *left;
@@ -11,7 +11,6 @@
  * };
  */
 
-/* Rekurzió, és tudjuk, hogy a csomópont bal gyerek-e. Levél: nincs se bal, se jobb gyereke. */
 static int sumLeft(struct TreeNode *node, bool isLeft) {
     if (!node) {
         return 0;
@@ -23,5 +22,5 @@ static int sumLeft(struct TreeNode *node, bool isLeft) {
 }
 
 int sumOfLeftLeaves(struct TreeNode* root) {
-    return sumLeft(root, false);                  /* a gyökér nem bal levél */
+    return sumLeft(root, false);
 }

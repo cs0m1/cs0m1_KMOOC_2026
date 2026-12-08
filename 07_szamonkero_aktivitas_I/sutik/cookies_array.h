@@ -18,14 +18,13 @@ typedef struct {
 
 /**
  * Memóriát foglal egy tömb számára egy adott kapacitással.
- * Sikertelen foglalás esetén hibaüzenettel kilép.
  * @param capacity - a tömb kapacitása
  * @param pArray - pointer a tömb struktúrájához
  */
 void createArray(int capacity, CookiesArray * pArray);
 
 /**
- * Kiírja a tömb összes elemét (pozícióval együtt).
+ * Kiírja a tömb összes elemét.
  * @param array - a tömb struktúrája
  */
 void printArray(CookiesArray array);
@@ -45,17 +44,15 @@ bool isFull(CookiesArray array);
 bool isEmpty(CookiesArray array);
 
 /**
- * Visszaadja a megadott pozíción lévő sütit, ha a pozíció helyes (0 .. size-1).
+ * Visszaadja a megadott pozíción lévő sütit.
  * @param array - a tömb struktúrája
  * @param position - az elem pozíciója
- * @return a süti, vagy helytelen pozíció / üres tömb esetén egy érvénytelen
- *         süti (üres név, calories == -1)
+ * @return a süti
  */
 Cookies_t getItemAt(CookiesArray array, int position);
 
 /**
- * Beszúr egy sütit a tömb elejére (a többi elem eggyel jobbra csúszik).
- * Tele tömb esetén hibaüzenetet ír és nem szúr be.
+ * Beszúr egy sütit a tömb elejére.
  * @param pArray - pointer a tömb struktúrájához
  * @param item - a beszúrandó süti
  */
@@ -63,23 +60,21 @@ void insertFirst(CookiesArray * pArray, Cookies_t item);
 
 /**
  * Beszúr egy sütit a tömb végére.
- * Tele tömb esetén hibaüzenetet ír és nem szúr be.
  * @param pArray - pointer a tömb struktúrájához
  * @param item - a beszúrandó süti
  */
 void insertLast(CookiesArray * pArray, Cookies_t item);
 
 /**
- * Keres egy sütit a tömbben NÉV alapján (strcmp, kis-nagybetű érzékeny);
- * a kalóriát és a típust nem hasonlítja.
+ * Keres egy sütit a tömbben név alapján.
  * @param pArray - a tömb struktúrája
- * @param item - a keresendő süti (csak a neve számít)
+ * @param item - a keresendő süti
  * @return az első előfordulás pozíciója, -1, ha nem található
  */
 int search(CookiesArray pArray, Cookies_t item);
 
 /**
- * Frissíti az adott pozíción lévő sütit, ha a pozíció helyes.
+ * Frissíti az adott pozíción lévő sütit.
  * @param pArray - pointer a tömb struktúrájához
  * @param position - a pozíció
  * @param newItem - az új süti

@@ -2,14 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-/*
- * A tokenek egyszeresen láncolt listában vannak (azonosító + lejárati idő).
- * A currentTime szigorúan nő, ezért egy lejárt token sosem lesz újra érvényes:
- * a lejártakat a megújítás és a számolás előtt kitöröljük a listából.
- * Egy token a lejárati idejében már lejártnak számít (expiresAt > currentTime kell).
- */
 typedef struct TokenNode {
-    char id[6];                                   /* tokenId hossza 1..5 */
+    char id[6];
     int expiresAt;
     struct TokenNode *next;
 } TokenNode;
@@ -44,7 +38,7 @@ void authenticationManagerGenerate(AuthenticationManager* obj, char* tokenId, in
     strncpy(node->id, tokenId, sizeof(node->id) - 1);
     node->id[sizeof(node->id) - 1] = '\0';
     node->expiresAt = currentTime + obj->timeToLive;
-    node->next = obj->head;                       /* beszúrás a lista elejére */
+    node->next = obj->head;
     obj->head = node;
 }
 

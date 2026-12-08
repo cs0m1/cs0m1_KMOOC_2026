@@ -3,7 +3,6 @@
 
 /**
  * Note: The returned array must be malloced, assume caller calls free().
- * A páros számok elölről, a páratlanok hátulról töltik az új tömböt. O(n).
  */
 int* sortArrayByParity(int* nums, int numsSize, int* returnSize) {
     int *result = (int *)malloc(sizeof(int) * (size_t)numsSize);

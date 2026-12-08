@@ -2,10 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-/*
- * A verem helyett elég a mélységét (a nyitott zárójelek számát) számolni.
- * Egy zárójel akkor külső, ha nyitásnál 0 volt a mélység, illetve zárásnál 0-ra csökken.
- */
 char* removeOuterParentheses(char* s) {
     size_t n = strlen(s);
     char *result = (char *)malloc(n + 1);

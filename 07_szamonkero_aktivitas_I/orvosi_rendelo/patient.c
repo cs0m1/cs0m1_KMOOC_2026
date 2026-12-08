@@ -4,7 +4,6 @@
 #include "patient.h"
 #include "constants.h"
 
-/* Egy páciens kiírása tetszőleges (már megnyitott) kimenetre. */
 static void writePatient(FILE *fout, Patient_t patient) {
     fprintf(fout, "%s:\n", patient.name);
     fprintf(fout, "\t- CNP: %s\n", patient.CNP);
@@ -13,14 +12,12 @@ static void writePatient(FILE *fout, Patient_t patient) {
     fprintf(fout, "\t- Disease: %s\n", getDiseaseDescription(patient.disease));
 }
 
-/* Összehasonlít két pácienst név alapján (qsort-hoz). */
 static int compareByName(const void *a, const void *b) {
     const Patient_t *aPatient = (const Patient_t *) a;
     const Patient_t *bPatient = (const Patient_t *) b;
     return strcmp(aPatient->name, bPatient->name);
 }
 
-/* Összehasonlít két pácienst születési dátum (év, hónap, nap) alapján (qsort-hoz). */
 static int compareByAge(const void *a, const void *b) {
     const Patient_t *aPatient = (const Patient_t *) a;
     const Patient_t *bPatient = (const Patient_t *) b;
@@ -87,7 +84,6 @@ void allocateMemoryForPatients(Patient_t **dpPatients, int numberOfPatients) {
 }
 
 void readAllPatientsDetails(Patient_t **dpPatients, int *pNumberOfPatients, const char *input) {
-    /* "CON" = konzol (stdin); Linuxon a freopen("CON") egy CON nevű fájlt nyitna meg */
     FILE *fin = strcmp(input, CONSOLE) == 0 ? stdin : fopen(input, "r");
     if (!fin) {
         printf(FILE_OPENING_ERROR_MESSAGE);

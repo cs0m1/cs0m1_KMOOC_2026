@@ -2,14 +2,13 @@
 #include <stdlib.h>
 
 /**
- * Definition for singly-linked list (a LeetCode adja, ne másold be):
+ * Definition for singly-linked list.
  * struct ListNode {
  *     int val;
  *     struct ListNode *next;
  * };
  */
 
-/* Strázsa (dummy) fejelem: mindig a kisebbik fejet fűzzük a lista végére. Új csomópont nincs. */
 struct ListNode* mergeTwoLists(struct ListNode* list1, struct ListNode* list2) {
     struct ListNode dummy = {.val = 0, .next = NULL};
     struct ListNode *tail = &dummy;
@@ -23,6 +22,6 @@ struct ListNode* mergeTwoLists(struct ListNode* list1, struct ListNode* list2) {
         }
         tail = tail->next;
     }
-    tail->next = list1 ? list1 : list2;          /* a maradék már rendezett */
+    tail->next = list1 ? list1 : list2;
     return dummy.next;
 }

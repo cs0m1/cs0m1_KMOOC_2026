@@ -1,9 +1,3 @@
-/*
- * Rendelő gyakorlat: a rendelőbe érkező betegek kiszolgálása sorral (körkörös tömb).
- *
- * Használat:  ./rendelo [bemenet]
- *   bemenet: fájlnév (alapértelmezés: patients.txt) vagy "CON" (konzol / stdin)
- */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -11,10 +5,9 @@
 #include "patient.h"
 #include "medical_center.h"
 
-#define CAPACITY 3            /* ennyi beteg fér el a váróban */
-#define ARRIVALS_PER_ROUND 2  /* körönként ennyi beteg érkezik, az orvos egyet lát el */
+#define CAPACITY 3
+#define ARRIVALS_PER_ROUND 2
 
-/* Rövid, egysoros kiírás a sor állapotáról (front/rear indexekkel). */
 static void printQueueLine(MedicalCenter medicalCenter) {
     printf("  queue [front=%d, rear=%d]:", medicalCenter.front, medicalCenter.rear);
     if (isEmpty(medicalCenter)) {
@@ -30,7 +23,6 @@ static void printQueueLine(MedicalCenter medicalCenter) {
     printf("%s\n", isFull(medicalCenter) ? "  (FULL)" : "");
 }
 
-/* Üres rendelő: minden műveletnek üres esetben is helyesen kell viselkednie. */
 static void testEmptyCenter(void) {
     MedicalCenter center;
     printf("\n=== 2. Empty medical center (capacity %d) ===\n", CAPACITY);
@@ -46,12 +38,11 @@ static void testEmptyCenter(void) {
     destroyMedicalCenter(&center);
 }
 
-/* A nap szimulációja: a betegek a fájl sorrendjében érkeznek, az orvos érkezési sorrendben lát el. */
 static void simulateDay(Patient_t *patients, int numberOfPatients) {
     MedicalCenter center;
-    int next = 0;          /* a következő érkező beteg indexe a fájlból beolvasott tömbben */
+    int next = 0;
     int round = 1;
-    int fullShown = 0;     /* display() egyszer, amikor először telik meg a váró */
+    int fullShown = 0;
 
     printf("\n=== 3. Simulation: capacity %d, %d arrivals and 1 service per round ===\n",
            CAPACITY, ARRIVALS_PER_ROUND);
@@ -62,7 +53,7 @@ static void simulateDay(Patient_t *patients, int numberOfPatients) {
         for (int k = 0; k < ARRIVALS_PER_ROUND && next < numberOfPatients; ++k) {
             if (isFull(center)) {
                 printf("  arrives: %s -> ", patients[next].name);
-                enqueue(&center, patients[next]);   /* tele: az enqueue kiírja a FULL_MESSAGE-et */
+                enqueue(&center, patients[next]);
                 printf("  %s waits outside until the next round\n", patients[next].name);
                 break;
             }
@@ -85,7 +76,6 @@ static void simulateDay(Patient_t *patients, int numberOfPatients) {
     destroyMedicalCenter(&center);
 }
 
-/* Keresés TAJ-szám alapján, körbefordult sorban és egyelemű sorban is. */
 static void testSearch(Patient_t *patients, int numberOfPatients) {
     MedicalCenter center;
     if (numberOfPatients < 5) {
@@ -114,7 +104,6 @@ static void testSearch(Patient_t *patients, int numberOfPatients) {
     destroyMedicalCenter(&center);
 }
 
-/* A páciens-műveletek tesztje a beolvasott tömbön (a diákos gyakorlat mintájára). */
 static void testPatientOperations(Patient_t *patients, int numberOfPatients) {
     printf("\n=== 5. Patient operations ===\n");
     printf("Patients by disease:");

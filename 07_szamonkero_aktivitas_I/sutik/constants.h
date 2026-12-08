@@ -1,11 +1,6 @@
 #ifndef COOKIES_CONSTANTS_H
 #define COOKIES_CONSTANTS_H
 
-/*
- * A kurzus constants.h fájlja (Bevezető gyakorlat), kibővítve
- * a tömb-üzenetekkel és a beolvasási hibával.
- */
-
 static const int MEMORY_ALLOCATION_ERROR_CODE = -1;
 static const char MEMORY_ALLOCATION_ERROR_MESSAGE[] = "Error when allocating memory";
 
@@ -19,7 +14,6 @@ static const char EMPTY_MESSAGE[] = "The array is empty";
 static const char FULL_MESSAGE[] = "The array is full";
 static const char INVALID_POSITION_MESSAGE[] = "Invalid position";
 
-/** A sütiket tartalmazó bemeneti állomány neve. */
 static const char COOKIES_INPUT_FILE[] = "cookies.txt";
 
 #endif

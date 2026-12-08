@@ -1,10 +1,6 @@
 /* 933. Number of Recent Calls: https://leetcode.com/problems/number-of-recent-calls/ */
 #include <stdlib.h>
 
-/*
- * Egyszerű sor: minden ping a sor végére kerül, az elejéről kivesszük a t - 3000-nél régebbieket.
- * Legfeljebb 10^4 ping van, ezért a sor sosem telik be (nem kell körkörös).
- */
 #define MAX_CALLS 10000
 
 typedef struct {
@@ -21,9 +17,9 @@ RecentCounter* recentCounterCreate() {
 }
 
 int recentCounterPing(RecentCounter* obj, int t) {
-    obj->pings[++obj->rear] = t;                  /* enqueue */
+    obj->pings[++obj->rear] = t;
     while (obj->pings[obj->front] < t - 3000) {
-        obj->front++;                             /* dequeue: kiesett a [t - 3000, t] ablakból */
+        obj->front++;
     }
     return obj->rear - obj->front + 1;
 }

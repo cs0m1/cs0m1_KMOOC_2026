@@ -3,12 +3,6 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-/*
- * Hasítótábla nyílt címzéssel: minden számot beteszünk, és ha már bent van, megvan az ismétlődés.
- * A tábla mérete a 2n fölötti első kettőhatvány, így legfeljebb félig telik meg (rövidek a próbálások).
- * Hasítófüggvény: szorzás egy nagy páratlan számmal, a szorzat felső bitjei adják a helyet.
- * Ütközésnél a következő helyen próbálkozunk (lineáris próbálás). Várhatóan O(n), a rendezés O(n log n) lenne.
- */
 bool containsDuplicate(int* nums, int numsSize) {
     int bits = 1;
     while ((1 << bits) < 2 * numsSize) {
@@ -16,7 +10,7 @@ bool containsDuplicate(int* nums, int numsSize) {
     }
     size_t mask = ((size_t)1 << bits) - 1;
     int *keys = (int *)malloc(sizeof(int) * (mask + 1));
-    bool *used = (bool *)calloc(mask + 1, sizeof(bool));   /* kezdetben minden hely üres */
+    bool *used = (bool *)calloc(mask + 1, sizeof(bool));
 
     bool duplicate = false;
     for (int i = 0; i < numsSize && !duplicate; ++i) {
@@ -25,7 +19,7 @@ bool containsDuplicate(int* nums, int numsSize) {
             slot = (slot + 1) & mask;
         }
         if (used[slot]) {
-            duplicate = true;                     /* ugyanezt a számot már betettük */
+            duplicate = true;
         } else {
             used[slot] = true;
             keys[slot] = nums[i];

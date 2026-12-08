@@ -2,7 +2,6 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-/* A kurzus körkörös sora: front = rear = -1, ha üres; az indexek % capacity-vel körbeérnek. */
 typedef struct {
     int capacity;
     int front;
@@ -43,7 +42,7 @@ bool myCircularQueueDeQueue(MyCircularQueue* obj) {
         return false;
     }
     if (obj->front == obj->rear) {
-        obj->front = obj->rear = -1;              /* az utolsó elem is kiment */
+        obj->front = obj->rear = -1;
     } else {
         obj->front = (obj->front + 1) % obj->capacity;
     }

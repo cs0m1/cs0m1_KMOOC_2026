@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Verem: szám -> push, "+" -> a két felső összege, "D" -> a felső duplája, "C" -> pop. */
 int calPoints(char** operations, int operationsSize) {
     int *stack = (int *)malloc(sizeof(int) * (size_t)operationsSize);
     int top = -1;

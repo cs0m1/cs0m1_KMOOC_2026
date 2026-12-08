@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 /**
- * Definition for a binary tree node (a LeetCode adja, ne másold be):
+ * Definition for a binary tree node.
  * struct TreeNode {
  *     int val;
  *     struct TreeNode *left;
@@ -11,7 +11,6 @@
  * };
  */
 
-/* A középső elem lesz a gyökér, a bal fele a bal, a jobb fele a jobb részfa: így kiegyensúlyozott. */
 static struct TreeNode* build(int *nums, int low, int high) {
     if (low > high) {
         return NULL;

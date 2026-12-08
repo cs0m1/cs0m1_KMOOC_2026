@@ -4,10 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-/*
- * Közvetlen címzésű hasítótábla: a betűből (a..z) mint kulcsból kapjuk a sor számát.
- * Egy szó akkor jó, ha minden betűje ugyanabban a sorban van, mint az első.
- */
 char** findWords(char** words, int wordsSize, int* returnSize) {
     static const char *rows[3] = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
     int rowOf[26];

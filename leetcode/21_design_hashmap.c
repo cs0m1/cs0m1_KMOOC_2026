@@ -1,10 +1,6 @@
 /* 706. Design HashMap: https://leetcode.com/problems/design-hashmap/ */
 #include <stdlib.h>
 
-/*
- * Hasítótábla láncolással: kulcs % BUCKETS adja a vödröt, a vödörben egyszeresen láncolt lista.
- * Legfeljebb 10^4 művelet van, így 1009 vödörrel a láncok rövidek maradnak.
- */
 #define BUCKETS 1009
 
 typedef struct HashNode {
@@ -18,21 +14,21 @@ typedef struct {
 } MyHashMap;
 
 MyHashMap* myHashMapCreate() {
-    return (MyHashMap *)calloc(1, sizeof(MyHashMap));   /* minden vödör NULL */
+    return (MyHashMap *)calloc(1, sizeof(MyHashMap));
 }
 
 void myHashMapPut(MyHashMap* obj, int key, int value) {
     HashNode **bucket = &obj->buckets[key % BUCKETS];
     for (HashNode *p = *bucket; p; p = p->next) {
         if (p->key == key) {
-            p->value = value;                     /* már benne van: felülírjuk */
+            p->value = value;
             return;
         }
     }
     HashNode *node = (HashNode *)malloc(sizeof(HashNode));
     node->key = key;
     node->value = value;
-    node->next = *bucket;                         /* új kulcs: a lánc elejére */
+    node->next = *bucket;
     *bucket = node;
 }
 

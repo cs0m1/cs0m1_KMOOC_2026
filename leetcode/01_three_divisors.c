@@ -1,7 +1,6 @@
 /* 1952. Three Divisors: https://leetcode.com/problems/three-divisors/ */
 #include <stdbool.h>
 
-/* Az osztókat párban számoljuk: d és n/d (négyzetgyökig elég menni). */
 bool isThree(int n) {
     int count = 0;
     for (int d = 1; d * d <= n; ++d) {

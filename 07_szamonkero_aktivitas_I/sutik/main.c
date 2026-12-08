@@ -5,11 +5,11 @@
 #include "cookies_array.h"
 
 int main(void) {
-    /* ===== 1. rész: struktúra ===== */
+    /* 1. rész */
     printf("=== 1. rész: két süti ===\n");
     Cookies_t first;
-    readCookiesDetails(&first);                              /* billentyűzetről */
-    Cookies_t second = {"Mogyoros szelet", 530, EDES};       /* értékadás deklaráláskor */
+    readCookiesDetails(&first);
+    Cookies_t second = {"Mogyoros szelet", 530, EDES};
 
     printCookiesDetails(first);
     printCookiesDetails(second);
@@ -21,7 +21,7 @@ int main(void) {
         printf("Egyforma a kalóriatartalmuk: %s és %s\n", first.name, second.name);
     }
 
-    /* ===== 2. rész: tömb ===== */
+    /* 2. rész */
     printf("\n=== 2. rész: CookiesArray ===\n");
     CookiesArray cookies;
     createArray(6, &cookies);
@@ -58,7 +58,7 @@ int main(void) {
         printCookiesDetails(atP);
     }
 
-    Cookies_t kinder = {"Kinder Bueno", 0, EDES};            /* keresés név alapján */
+    Cookies_t kinder = {"Kinder Bueno", 0, EDES};
     int position = search(cookies, kinder);
     if (position != -1) {
         printf("\nA Kinder Bueno szerepel a tömbben, pozíció: %d\n", position);
@@ -66,7 +66,6 @@ int main(void) {
         printf("\nA Kinder Bueno nem szerepel a tömbben.\n");
     }
 
-    /* extra (nem kötelező): update kipróbálása helyes és helytelen pozícióval */
     if (position != -1) {
         Cookies_t corrected = getItemAt(cookies, position);
         corrected.calories = 117;

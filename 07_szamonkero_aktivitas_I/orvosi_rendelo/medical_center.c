@@ -16,14 +16,13 @@ void createMedicalCenter(int capacity, MedicalCenter* medicalCenter) {
 
 void destroyMedicalCenter(MedicalCenter* medicalCenter) {
     free(medicalCenter->patients);
-    medicalCenter->patients = NULL;   /* javítás: ne maradjon lógó pointer */
+    medicalCenter->patients = NULL;
     medicalCenter->front = medicalCenter->rear = -1;
     medicalCenter->capacity = 0;
     medicalCenter = NULL;
 }
 
 bool isFull(MedicalCenter medicalCenter) {
-    /* javítás: zárójelek az && köré (-Wparentheses figyelmeztetés), a jelentés ugyanaz */
     return (medicalCenter.front == 0 && medicalCenter.rear == medicalCenter.capacity-1)
     || medicalCenter.rear == medicalCenter.front-1;
 }
@@ -45,7 +44,6 @@ void enqueue(MedicalCenter* medicalCenter, Patient_t newPatient) {
 }
 
 Patient_t dequeue(MedicalCenter* medicalCenter) {
-    /* javítás: üres sorból a lapban patients[-1]-et olvasnánk ki */
     if(isEmpty(*medicalCenter)) {
         Patient_t empty = {0};
         printf(EMPTY_MESSAGE);
@@ -93,8 +91,6 @@ int findPatient(MedicalCenter medicalCenter, char *cnp) {
              i = (i + 1) % medicalCenter.capacity;
         } while (i != medicalCenter.rear);
     }
-    /* javítás: az utolsó (rear) elemet akkor is meg kell nézni, ha csak egy beteg van
-       (a lapban ez az if-en belül volt, így egyelemű sorban sosem talált semmit) */
     if(strcmp(medicalCenter.patients[i].CNP, cnp) == 0){
         return i;
     }

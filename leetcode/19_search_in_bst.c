@@ -2,7 +2,7 @@
 #include <stddef.h>
 
 /**
- * Definition for a binary tree node (a LeetCode adja, ne másold be):
+ * Definition for a binary tree node.
  * struct TreeNode {
  *     int val;
  *     struct TreeNode *left;
@@ -10,7 +10,6 @@
  * };
  */
 
-/* Keresőfában kisebb értéknél balra, nagyobbnál jobbra megyünk. O(h). */
 struct TreeNode* searchBST(struct TreeNode* root, int val) {
     while (root && root->val != val) {
         root = (val < root->val) ? root->left : root->right;

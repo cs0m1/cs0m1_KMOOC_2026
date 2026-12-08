@@ -3,14 +3,13 @@
 #include <stddef.h>
 
 /**
- * Definition for singly-linked list (a LeetCode adja, ne másold be):
+ * Definition for singly-linked list.
  * struct ListNode {
  *     int val;
  *     struct ListNode *next;
  * };
  */
 
-/* Megfordítja a listát (a next mutatókat visszafelé állítja), és visszaadja az új fejet. */
 static struct ListNode* reverseList(struct ListNode *head) {
     struct ListNode *previous = NULL;
     while (head) {
@@ -22,15 +21,10 @@ static struct ListNode* reverseList(struct ListNode *head) {
     return previous;
 }
 
-/*
- * O(1) extra memória: lassú és gyors mutatóval megkeressük a lista közepét, megfordítjuk a második felét,
- * és a két felet az elejüktől összevetjük. A végén a második felet visszafordítjuk, így a lista ép marad. O(n).
- */
 bool isPalindrome(struct ListNode* head) {
     if (!head) {
         return true;
     }
-    /* a gyors kétszer annyit lép: amikor a végére ér, a lassú az első fél utolsó elemén áll */
     struct ListNode *slow = head;
     struct ListNode *fast = head;
     while (fast->next && fast->next->next) {
@@ -46,6 +40,6 @@ bool isPalindrome(struct ListNode* head) {
             break;
         }
     }
-    slow->next = reverseList(secondHalf);         /* visszaállítjuk az eredeti listát */
+    slow->next = reverseList(secondHalf);
     return palindrome;
 }
