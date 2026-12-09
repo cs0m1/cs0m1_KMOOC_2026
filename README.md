@@ -29,7 +29,7 @@ K-MOOC, *A szerszámos táska: feladatok tárháza*: megoldások C-ben.
 | 17 | [404. Sum of Left Leaves](https://leetcode.com/problems/sum-of-left-leaves/) | [`17_sum_of_left_leaves.c`](leetcode/17_sum_of_left_leaves.c) || [link](https://leetcode.com/problems/sum-of-left-leaves/solutions/8640508/sum-of-left-leaves-c-by-cs0m1-thjg/) |
 | 18 | [108. Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) | [`18_sorted_array_to_bst.c`](leetcode/18_sorted_array_to_bst.c) || [link](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/solutions/8640511/convert-sorted-array-to-binary-search-tr-qbah/) |
 | 19 | [700. Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/) | [`19_search_in_bst.c`](leetcode/19_search_in_bst.c) || [link](https://leetcode.com/problems/search-in-a-binary-search-tree/solutions/8640514/search-in-a-binary-search-tree-c-by-cs0m-sg5b/) |
-| 20 | [500. Keyboard Row](https://leetcode.com/problems/keyboard-row/) | [`20_keyboard_row.c`](leetcode/20_keyboard_row.c) |  |
+| 20 | [500. Keyboard Row](https://leetcode.com/problems/keyboard-row/) | [`20_keyboard_row.c`](leetcode/20_keyboard_row.c) || [link](https://leetcode.com/problems/keyboard-row/solutions/8640921/keyboard-row-c-by-cs0m1-zva7/) |
 | 21 | [706. Design HashMap](https://leetcode.com/problems/design-hashmap/) | [`21_design_hashmap.c`](leetcode/21_design_hashmap.c) |  |
 | 22 | [704. Binary Search](https://leetcode.com/problems/binary-search/) | [`22_binary_search.c`](leetcode/22_binary_search.c) |  |
 | 23 | [88. Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) | [`23_merge_sorted_array.c`](leetcode/23_merge_sorted_array.c) |  |
